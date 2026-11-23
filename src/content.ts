@@ -9,7 +9,6 @@ export const company = {
   // TODO: add the phone number, e.g. '+372 5555 5555'. Hidden while empty.
   phone: '',
   location: 'Karlova, Tartu',
-  coords: '58.371° N  26.740° E',
   portfolio: 'https://portfoolio.augustroosi.ee',
 }
 
@@ -27,7 +26,6 @@ type Project = {
 
 type Copy = {
   nav: { services: string; work: string; contact: string }
-  meta: [string, string, string, string]
   heroTitle: [string, string]
   heroText: string
   cta: string
@@ -35,8 +33,6 @@ type Copy = {
   statement: [string, string]
   servicesLabel: string
   services: Item[]
-  processLabel: string
-  process: Item[]
   workLabel: string
   work: Project[]
   statusDone: string
@@ -56,7 +52,6 @@ type Copy = {
 export const copy: Record<Lang, Copy> = {
   et: {
     nav: { services: 'Teenused', work: 'Tööd', contact: 'Kontakt' },
-    meta: ['AugustRoosi OÜ', 'Digilahendused', 'Karlova, Tartu', 'Alates 2026'],
     heroTitle: ['Lahendus,', 'mitte mall.'],
     heroText:
       'Ehitame veebilehti, rakendusi ja süsteeme täpselt selle järgi, mida teie töö vajab.',
@@ -70,13 +65,6 @@ export const copy: Record<Lang, Copy> = {
       { title: 'Digitaalsed töövood', text: 'Korduv käsitöö muutub automaatseks.' },
       { title: 'Tehisintellekt', text: 'AI sinna, kus see päriselt aega säästab.' },
       { title: 'Andmete integratsioon', text: 'Süsteemid, mis räägivad omavahel.' },
-    ],
-    processLabel: 'Kuidas',
-    process: [
-      { title: 'Kuulame', text: 'Selgitame välja, mida on päriselt vaja.' },
-      { title: 'Kavandame', text: 'Lihtsaim lahendus, mis töötab.' },
-      { title: 'Ehitame', text: 'Valmib osade kaupa, teie silme all.' },
-      { title: 'Hoiame', text: 'Jääme toeks ka pärast valmimist.' },
     ],
     workLabel: 'Tööd',
     work: [
@@ -111,7 +99,6 @@ export const copy: Record<Lang, Copy> = {
   },
   en: {
     nav: { services: 'Services', work: 'Work', contact: 'Contact' },
-    meta: ['AugustRoosi OÜ', 'Digital solutions', 'Karlova, Tartu', 'Since 2026'],
     heroTitle: ['Solutions,', 'not templates.'],
     heroText:
       'We build websites, applications and systems around exactly what your work needs.',
@@ -125,13 +112,6 @@ export const copy: Record<Lang, Copy> = {
       { title: 'Digital workflows', text: 'Repetitive manual work, automated.' },
       { title: 'AI integration', text: 'AI where it actually saves time.' },
       { title: 'Data integration', text: 'Systems that talk to each other.' },
-    ],
-    processLabel: 'How',
-    process: [
-      { title: 'Listen', text: 'We find out what you actually need.' },
-      { title: 'Plan', text: 'The simplest solution that works.' },
-      { title: 'Build', text: 'Delivered in parts, in plain sight.' },
-      { title: 'Support', text: 'We stay on after launch.' },
     ],
     workLabel: 'Work',
     work: [

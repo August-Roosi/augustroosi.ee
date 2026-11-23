@@ -43,7 +43,6 @@ export default function App() {
         <Hero t={t} />
         <Statement t={t} />
         <Services t={t} />
-        <Process t={t} />
         <Work t={t} />
         <Founder t={t} />
       </main>
@@ -94,25 +93,13 @@ function Hero({ t }: { t: T }) {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const titleY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '38%'])
-  const metaY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-120%'])
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0])
 
   return (
     <section ref={ref} id="top" className="relative flex min-h-svh flex-col overflow-hidden">
       <div aria-hidden className="gridlines pointer-events-none absolute inset-0 text-ink" />
 
-      <motion.div style={{ y: metaY, opacity: fade }} className="shell relative pt-28 sm:pt-36">
-        <dl className="grid grid-cols-2 gap-y-3 border-t border-ink/15 pt-4 text-muted md:grid-cols-4">
-          {t.meta.map((m, i) => (
-            <div key={i} className="label flex gap-3">
-              <dt className="text-faint">{pad(i)}</dt>
-              <dd>{m}</dd>
-            </div>
-          ))}
-        </dl>
-      </motion.div>
-
-      <div className="shell relative mt-auto pb-10 sm:pb-14">
+      <div className="shell relative mt-auto pt-32 pb-10 sm:pb-14">
         <motion.h1
           style={{ y: titleY }}
           className="display text-[clamp(3.6rem,15.5vw,15rem)]"
@@ -218,29 +205,11 @@ function Services({ t }: { t: T }) {
   )
 }
 
-function Process({ t }: { t: T }) {
-  return (
-    <section className="bg-paper-2 py-[clamp(5rem,11vw,10rem)]">
-      <div className="shell">
-        <SectionHead index="B" label={t.processLabel} />
-        <ol className="mt-12 grid gap-x-6 gap-y-14 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
-          {t.process.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={i * 0.08} className="flex flex-col">
-              <span className="display text-[clamp(4rem,8vw,7.5rem)] text-ink/10">{pad(i)}</span>
-              <h3 className="mt-6 text-2xl font-medium tracking-[-0.03em]">{p.title}</h3>
-              <p className="mt-2 max-w-[22ch] text-muted">{p.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
 
 function Work({ t }: { t: T }) {
   return (
     <section className="shell py-[clamp(6rem,14vw,14rem)]">
-      <SectionHead id="tood" index="C" label={t.workLabel} />
+      <SectionHead id="tood" index="B" label={t.workLabel} />
       <div className="mt-6 sm:mt-10">
         {t.work.map((w) => (
           <WorkRow key={w.name} w={w} t={t} />
@@ -322,7 +291,7 @@ function Contact({ t }: { t: T }) {
     <footer ref={ref} id="kontakt" className="relative overflow-hidden bg-ink text-paper">
       <div aria-hidden className="gridlines pointer-events-none absolute inset-0 text-paper" />
       <div className="shell relative flex min-h-svh flex-col pt-28 pb-8 sm:pt-36">
-        <SectionHead index="D" label={t.contactLabel} />
+        <SectionHead index="C" label={t.contactLabel} />
 
         <motion.h2 style={{ y }} className="display mt-16 text-[clamp(3.2rem,10vw,11rem)] sm:mt-24">
           {t.contactTitle[0]}
@@ -354,10 +323,9 @@ function Contact({ t }: { t: T }) {
           </div>
         </div>
 
-        <div className="label mt-auto grid gap-3 border-t border-paper/15 pt-5 text-paper/45 sm:grid-cols-4">
+        <div className="label mt-auto grid gap-3 border-t border-paper/15 pt-5 text-paper/45 sm:grid-cols-3">
           <span>© {company.founded} {company.name}</span>
           <span>{t.regLabel} {company.regCode}</span>
-          <span>{company.coords}</span>
           <a href="#top" className="transition-colors hover:text-paper sm:text-right">↑ AugustRoosi</a>
         </div>
       </div>
