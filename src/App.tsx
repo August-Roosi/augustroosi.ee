@@ -41,7 +41,6 @@ export default function App() {
       <Header lang={lang} setLang={setLang} t={t} />
       <main>
         <Hero t={t} />
-        <Statement t={t} />
         <Services t={t} />
         <Work t={t} />
         <Founder t={t} />
@@ -151,35 +150,15 @@ function Hero({ t }: { t: T }) {
           className="label flex flex-col items-center gap-2 text-faint transition-colors hover:text-ink"
         >
           {t.scroll}
-          <span aria-hidden className="block h-6 w-px bg-current" />
+          <svg aria-hidden width="10" height="28" viewBox="0 0 10 28" fill="none">
+            <path d="M5 0v26M1 22l4 4.5L9 22" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
         </motion.a>
       </motion.div>
     </section>
   )
 }
 
-function Statement({ t }: { t: T }) {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const a = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['5%', '-5%'])
-  const b = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-4%', '5%'])
-
-  return (
-    <section ref={ref} className="overflow-hidden py-[clamp(8rem,22vw,20rem)]">
-      <div className="shell">
-        <p className="display text-[clamp(2.6rem,6vw,7rem)] tracking-[-0.05em]">
-          <motion.span style={{ x: a }} className="block text-muted md:whitespace-nowrap">
-            {t.statement[0]}
-          </motion.span>
-          <motion.span style={{ x: b }} className="mt-2 block md:mt-0 md:whitespace-nowrap md:pl-[8.33%]">
-            {t.statement[1]}
-          </motion.span>
-        </p>
-      </div>
-    </section>
-  )
-}
 
 function SectionHead({ index, label, id }: { index: string; label: string; id?: string }) {
   return (

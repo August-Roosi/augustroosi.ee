@@ -32,7 +32,6 @@ type Copy = {
   heroText: string
   cta: string
   scroll: string
-  statement: [string, string]
   servicesLabel: string
   services: Item[]
   workLabel: string
@@ -54,12 +53,11 @@ type Copy = {
 export const copy: Record<Lang, Copy> = {
   et: {
     nav: { services: 'Teenused', work: 'Tööd', contact: 'Kontakt' },
-    heroTitle: ['Lahendus,', 'mitte mall.'],
+    heroTitle: ['Teie firma', 'mini IT tiim.'],
     heroText:
       'Teie isiklik minIT tiim',
     cta: 'Räägime',
     scroll: 'Keri',
-    statement: ['Iga ettevõte töötab isemoodi.', 'Nii peaks ka tema tarkvara.'],
     servicesLabel: 'Teenused',
     services: [
       { title: 'Veebilehed', text: 'Kiired, selged ja teie enda hallata.' },
@@ -108,12 +106,11 @@ export const copy: Record<Lang, Copy> = {
   },
   en: {
     nav: { services: 'Services', work: 'Work', contact: 'Contact' },
-    heroTitle: ['Solutions,', 'not templates.'],
+    heroTitle: ["Your company's", 'mini IT team.'],
     heroText:
       'Your personal mini IT team',
     cta: "Let's talk",
     scroll: 'Scroll',
-    statement: ['Every business works differently.', 'Its software should too.'],
     servicesLabel: 'Services',
     services: [
       { title: 'Websites', text: 'Fast, clear and yours to manage.' },
