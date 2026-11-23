@@ -54,7 +54,7 @@ export const copy: Record<Lang, Copy> = {
     nav: { services: 'Teenused', work: 'Tööd', contact: 'Kontakt' },
     heroTitle: ['Lahendus,', 'mitte mall.'],
     heroText:
-      'Ehitame veebilehti, rakendusi ja süsteeme täpselt selle järgi, mida teie töö vajab.',
+      'Teie isiklik minIT tiim',
     cta: 'Räägime',
     scroll: 'Keri',
     statement: ['Iga ettevõte töötab isemoodi.', 'Nii peaks ka tema tarkvara.'],
@@ -101,7 +101,7 @@ export const copy: Record<Lang, Copy> = {
     nav: { services: 'Services', work: 'Work', contact: 'Contact' },
     heroTitle: ['Solutions,', 'not templates.'],
     heroText:
-      'We build websites, applications and systems around exactly what your work needs.',
+      'Your personal mini IT team',
     cta: "Let's talk",
     scroll: 'Scroll',
     statement: ['Every business works differently.', 'Its software should too.'],

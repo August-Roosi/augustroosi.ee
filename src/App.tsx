@@ -99,7 +99,7 @@ function Hero({ t }: { t: T }) {
     <section ref={ref} id="top" className="relative flex min-h-svh flex-col overflow-hidden">
       <div aria-hidden className="gridlines pointer-events-none absolute inset-0 text-ink" />
 
-      <div className="shell relative mt-auto pt-32 pb-10 sm:pb-14">
+      <div className="shell relative my-auto pt-24 pb-28 sm:pt-28 sm:pb-32">
         <motion.h1
           style={{ y: titleY }}
           className="display text-[clamp(3.6rem,15.5vw,15rem)]"
@@ -129,11 +129,10 @@ function Hero({ t }: { t: T }) {
           style={{ opacity: fade }}
           className="mt-10 grid gap-8 border-t border-ink/15 pt-6 md:grid-cols-12 md:items-end"
         >
-          <motion.div {...enter(reduce, 0.55)} className="md:col-span-5 md:col-start-1">
-            <p className="max-w-md text-lg leading-snug tracking-tight text-ink sm:text-xl">{t.heroText}</p>
+          <motion.div {...enter(reduce, 0.55)} className="md:col-span-6 md:col-start-1">
+            <p className="text-xl leading-snug tracking-tight text-ink sm:text-2xl">{t.heroText}</p>
           </motion.div>
-          <motion.div {...enter(reduce, 0.65)} className="flex items-center justify-between gap-6 md:col-span-4 md:col-start-9">
-            <span className="label text-faint">↓ {t.scroll}</span>
+          <motion.div {...enter(reduce, 0.65)} className="flex md:col-span-4 md:col-start-9 md:justify-end">
             <a
               href="#kontakt"
               className="group inline-flex items-center gap-3 bg-ink py-3.5 pl-5 pr-4 text-[15px] font-medium tracking-tight text-paper transition-colors hover:bg-signal"
@@ -144,6 +143,17 @@ function Hero({ t }: { t: T }) {
           </motion.div>
         </motion.div>
       </div>
+
+      <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-5 flex justify-center sm:bottom-7">
+        <motion.a
+          href="#teenused"
+          {...enter(reduce, 0.9)}
+          className="label flex flex-col items-center gap-2 text-faint transition-colors hover:text-ink"
+        >
+          {t.scroll}
+          <span aria-hidden className="block h-6 w-px bg-current" />
+        </motion.a>
+      </motion.div>
     </section>
   )
 }
