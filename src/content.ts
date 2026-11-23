@@ -21,6 +21,8 @@ type Project = {
   note: string
   year: string
   status: 'done' | 'active'
+  statusText?: string
+  features?: string[]
   url?: string
 }
 
@@ -69,19 +71,26 @@ export const copy: Record<Lang, Copy> = {
     workLabel: 'Tööd',
     work: [
       {
-        name: 'Shaté',
-        kind: 'Uus veebileht',
-        note: 'Tantsukool',
-        year: '2027',
-        status: 'active',
-      },
-      {
         name: 'Õtekse',
         kind: 'Veebileht',
         note: 'Folk- ja pärimusmuusika ansambel',
         year: '2026',
         status: 'done',
         url: 'https://õtekse.ee',
+      },
+      {
+        name: 'Shaté',
+        kind: 'Uus veebileht',
+        note: 'Tantsukool',
+        year: '2027',
+        status: 'active',
+        statusText: 'Avamine 1. märts',
+        features: [
+          'E-poe lahendus',
+          'Otsingulahendus',
+          'Töövoo lihtsustamine',
+          'Veebilehe haldamise rakendus',
+        ],
       },
     ],
     statusDone: 'Valmis',
@@ -116,19 +125,26 @@ export const copy: Record<Lang, Copy> = {
     workLabel: 'Work',
     work: [
       {
-        name: 'Shaté',
-        kind: 'New website',
-        note: 'Dance school',
-        year: '2027',
-        status: 'active',
-      },
-      {
         name: 'Õtekse',
         kind: 'Website',
         note: 'Estonian folk music ensemble',
         year: '2026',
         status: 'done',
         url: 'https://õtekse.ee',
+      },
+      {
+        name: 'Shaté',
+        kind: 'New website',
+        note: 'Dance school',
+        year: '2027',
+        status: 'active',
+        statusText: 'Launching 1 March',
+        features: [
+          'Online shop',
+          'Site search',
+          'Simplified workflows',
+          'Website management app',
+        ],
       },
     ],
     statusDone: 'Live',

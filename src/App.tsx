@@ -244,16 +244,28 @@ function WorkRow({ w, t }: { w: T['work'][number]; t: T }) {
       >
         {w.name}
       </motion.h3>
-      <dl className="label col-span-12 mt-6 grid grid-cols-2 gap-y-2 text-muted sm:grid-cols-4 lg:col-span-4 lg:mt-0 lg:grid-cols-2 lg:pb-[1.4vw]">
-        <dd className="text-ink">{w.kind}</dd>
-        <dd>{w.note}</dd>
-        <dd>{w.year}</dd>
-        <dd className="flex items-center gap-2">
-          <span className={`block size-1.5 rounded-full ${active ? 'animate-pulse bg-signal' : 'bg-ink'}`} />
-          {active ? t.statusActive : t.statusDone}
-          {w.url && <span className="ml-auto text-ink lg:ml-3">{t.visit} ↗</span>}
-        </dd>
-      </dl>
+      <div className="col-span-12 mt-6 lg:col-span-4 lg:mt-0 lg:pb-[1.4vw]">
+        {w.features && (
+          <ul className="mb-6 border-t border-ink/12">
+            {w.features.map((f) => (
+              <li key={f} className="flex items-center gap-3 border-b border-ink/12 py-2.5 text-[15px] tracking-tight text-ink">
+                <span aria-hidden className="label text-faint">+</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        )}
+        <dl className="label grid grid-cols-2 gap-y-2 text-muted sm:grid-cols-4 lg:grid-cols-2">
+          <dd className="text-ink">{w.kind}</dd>
+          <dd>{w.note}</dd>
+          <dd>{w.year}</dd>
+          <dd className="flex items-center gap-2">
+            <span className={`block size-1.5 shrink-0 rounded-full ${active ? 'animate-pulse bg-signal' : 'bg-ink'}`} />
+            {w.statusText ?? (active ? t.statusActive : t.statusDone)}
+            {w.url && <span className="ml-auto text-ink lg:ml-3">{t.visit} ↗</span>}
+          </dd>
+        </dl>
+      </div>
     </div>
   )
 
