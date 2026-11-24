@@ -193,12 +193,9 @@ function Services({ t }: { t: T }) {
               <span className="col-span-2 flex sm:col-span-1">
                 <ServiceIcon i={i} />
               </span>
-              <h3 className="col-span-10 text-[clamp(1.9rem,5.2vw,5rem)] font-medium leading-[0.95] tracking-[-0.045em] transition-transform duration-700 ease-out-expo group-hover:translate-x-3 sm:col-span-6">
+              <h3 className="col-span-10 text-[clamp(1.9rem,5.2vw,5rem)] font-medium leading-[0.95] tracking-[-0.045em] transition-transform duration-700 ease-out-expo group-hover:translate-x-3 sm:col-span-11">
                 {s.title}
               </h3>
-              <p className="col-span-10 col-start-3 mt-3 text-base leading-snug text-muted sm:col-span-4 sm:col-start-9 sm:mt-0 sm:text-lg">
-                {s.text}
-              </p>
             </div>
           </Reveal>
         ))}

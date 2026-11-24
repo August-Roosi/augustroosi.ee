@@ -14,7 +14,7 @@ export const company = {
 
 export type Lang = 'et' | 'en'
 
-type Item = { title: string; text: string }
+type Item = { title: string }
 type Project = {
   name: string
   kind: string
@@ -60,11 +60,11 @@ export const copy: Record<Lang, Copy> = {
     scroll: 'Keri',
     servicesLabel: 'Teenused',
     services: [
-      { title: 'Veebilehed', text: 'Kiired, selged ja teie enda hallata.' },
-      { title: 'Rakendused', text: 'Veebi- ja mobiilirakendused konkreetse töö jaoks.' },
-      { title: 'Digitaalsed töövood', text: 'Korduv käsitöö muutub automaatseks.' },
-      { title: 'Tehisintellekt', text: 'Tartu Ülikooli andmeteaduse ja tehisintellekti magistrikraadiga ekspertiis.' },
-      { title: 'Andmete integratsioon', text: 'Süsteemid, mis räägivad omavahel.' },
+      { title: 'Veebilehed' },
+      { title: 'Rakendused' },
+      { title: 'Digitaalsed töövood' },
+      { title: 'Tehisintellekt' },
+      { title: 'Andmete integratsioon' },
     ],
     workLabel: 'Tööd',
     work: [
@@ -113,11 +113,11 @@ export const copy: Record<Lang, Copy> = {
     scroll: 'Scroll',
     servicesLabel: 'Services',
     services: [
-      { title: 'Websites', text: 'Fast, clear and yours to manage.' },
-      { title: 'Applications', text: 'Web and mobile apps built for a specific job.' },
-      { title: 'Digital workflows', text: 'Repetitive manual work, automated.' },
-      { title: 'AI integration', text: "Expertise backed by a University of Tartu master's degree in data science and AI." },
-      { title: 'Data integration', text: 'Systems that talk to each other.' },
+      { title: 'Websites' },
+      { title: 'Applications' },
+      { title: 'Digital workflows' },
+      { title: 'AI integration' },
+      { title: 'Data integration' },
     ],
     workLabel: 'Work',
     work: [
