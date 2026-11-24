@@ -15,6 +15,8 @@ export const company = {
 export type Lang = 'et' | 'en'
 
 type Item = { title: string }
+type Fact = { label: string; value: string; note?: string }
+type Person = { name: string; role: string; facts: Fact[]; portfolio?: boolean }
 type Project = {
   name: string
   kind: string
@@ -27,7 +29,7 @@ type Project = {
 }
 
 type Copy = {
-  nav: { services: string; work: string; contact: string }
+  nav: { services: string; work: string; team: string; contact: string }
   heroTitle: [string, string]
   heroText: string
   cta: string
@@ -39,8 +41,9 @@ type Copy = {
   statusDone: string
   statusActive: string
   visit: string
-  founderLabel: string
-  founderText: string
+  teamLabel: string
+  team: Person[]
+  portfolioLink: string
   contactLabel: string
   contactTitle: [string, string]
   emailLabel: string
@@ -52,7 +55,7 @@ type Copy = {
 
 export const copy: Record<Lang, Copy> = {
   et: {
-    nav: { services: 'Teenused', work: 'Tööd', contact: 'Kontakt' },
+    nav: { services: 'Teenused', work: 'Tööd', team: 'Tiim', contact: 'Kontakt' },
     heroTitle: ['Teie firma', 'mini IT tiim.'],
     heroText:
       'Teie isiklik minIT tiim',
@@ -94,8 +97,27 @@ export const copy: Record<Lang, Copy> = {
     statusDone: 'Valmis',
     statusActive: 'Töös',
     visit: 'Vaata',
-    founderLabel: 'Asutaja',
-    founderText: 'August Roosi tööd ja taust',
+    teamLabel: 'Tiim',
+    team: [
+      {
+        name: 'August Roosi',
+        role: 'Asutaja, tarkvaraarendaja',
+        facts: [
+          { label: 'Magister', value: 'Andmeteadus ja tehisintellekt, Tartu Ülikool', note: '2027' },
+          { label: 'Bakalaureus', value: 'Tartu Ülikool', note: '2025' },
+          { label: 'Kogemus', value: 'Transpordiamet, SMIT, Cybernetica' },
+        ],
+        portfolio: true,
+      },
+      {
+        name: 'Arabella Roosi',
+        role: 'Kasutajakogemuse disainer ja kujundaja',
+        facts: [
+          { label: 'Õpingud', value: 'Sisearhitektuur, Eesti Kunstiakadeemia', note: 'EKA' },
+        ],
+      },
+    ],
+    portfolioLink: 'Portfoolio',
     contactLabel: 'Kontakt',
     contactTitle: ['Räägime', 'teie ideest.'],
     emailLabel: 'E-post',
@@ -105,7 +127,7 @@ export const copy: Record<Lang, Copy> = {
     rights: 'Kõik õigused kaitstud.',
   },
   en: {
-    nav: { services: 'Services', work: 'Work', contact: 'Contact' },
+    nav: { services: 'Services', work: 'Work', team: 'Team', contact: 'Contact' },
     heroTitle: ["Your company's", 'mini IT team.'],
     heroText:
       'Your personal mini IT team',
@@ -147,8 +169,27 @@ export const copy: Record<Lang, Copy> = {
     statusDone: 'Live',
     statusActive: 'In progress',
     visit: 'Visit',
-    founderLabel: 'Founder',
-    founderText: "August Roosi's work and background",
+    teamLabel: 'Team',
+    team: [
+      {
+        name: 'August Roosi',
+        role: 'Founder, software developer',
+        facts: [
+          { label: 'MSc', value: 'Data Science and AI, University of Tartu', note: '2027' },
+          { label: 'BSc', value: 'University of Tartu', note: '2025' },
+          { label: 'Experience', value: 'Transport Administration, SMIT, Cybernetica' },
+        ],
+        portfolio: true,
+      },
+      {
+        name: 'Arabella Roosi',
+        role: 'UX designer and graphic designer',
+        facts: [
+          { label: 'Studies', value: 'Interior architecture, Estonian Academy of Arts', note: 'EKA' },
+        ],
+      },
+    ],
+    portfolioLink: 'Portfolio',
     contactLabel: 'Contact',
     contactTitle: ["Let's talk", 'about your idea.'],
     emailLabel: 'Email',

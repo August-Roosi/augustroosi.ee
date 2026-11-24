@@ -56,7 +56,7 @@ export default function App() {
         <Hero t={t} />
         <Services t={t} />
         <Work t={t} />
-        <Founder t={t} />
+        <Team t={t} />
       </main>
       <Contact t={t} />
     </>
@@ -77,6 +77,7 @@ function Header({ lang, setLang, t }: { lang: Lang; setLang: (l: Lang) => void; 
           <div className="label hidden gap-8 md:flex">
             <a href="#teenused" className="opacity-70 transition-opacity hover:opacity-100">{t.nav.services}</a>
             <a href="#tood" className="opacity-70 transition-opacity hover:opacity-100">{t.nav.work}</a>
+            <a href="#tiim" className="opacity-70 transition-opacity hover:opacity-100">{t.nav.team}</a>
             <a href="#kontakt" className="opacity-70 transition-opacity hover:opacity-100">{t.nav.contact}</a>
           </div>
           <div className="label flex items-center gap-1" role="group" aria-label="Keel / Language">
@@ -267,26 +268,40 @@ function WorkRow({ w, t }: { w: T['work'][number]; t: T }) {
   )
 }
 
-function Founder({ t }: { t: T }) {
+function Team({ t }: { t: T }) {
   return (
-    <section className="shell pb-[clamp(6rem,12vw,12rem)]">
-      <Reveal>
-        <a
-          href={company.portfolio}
-          className="group grid grid-cols-12 items-center gap-4 border-y border-ink/15 py-8"
-        >
-          <span className="label col-span-12 text-faint sm:col-span-3">{t.founderLabel}</span>
-          <span className="col-span-10 text-2xl font-medium tracking-[-0.03em] sm:col-span-6 sm:text-3xl">
-            {t.founderText}
-          </span>
-          <span className="label col-span-2 flex items-center justify-end gap-3 sm:col-span-3">
-            <span className="hidden text-muted transition-colors group-hover:text-ink sm:inline">
-              portfoolio.augustroosi.ee
-            </span>
-            <Arrow className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
-          </span>
-        </a>
-      </Reveal>
+    <section className="shell pb-[clamp(6rem,14vw,14rem)]">
+      <SectionHead id="tiim" index="C" label={t.teamLabel} />
+      <div className="mt-10 grid gap-x-6 gap-y-20 sm:mt-16 lg:grid-cols-2">
+        {t.team.map((m, i) => (
+          <Reveal key={m.name} delay={i * 0.1} className="flex flex-col">
+            <h3 className="display text-[clamp(3rem,7vw,7rem)]">
+              {m.name.split(' ').map((part) => (
+                <span key={part} className="block">{part}</span>
+              ))}
+            </h3>
+            <p className="mt-6 text-xl tracking-tight sm:text-2xl">{m.role}</p>
+            <dl className="mt-10 border-t border-ink/12">
+              {m.facts.map((f) => (
+                <div key={f.label} className="grid grid-cols-12 items-baseline gap-x-4 border-b border-ink/12 py-4">
+                  <dt className="label col-span-4 text-faint sm:col-span-3">{f.label}</dt>
+                  <dd className="col-span-8 text-[17px] leading-snug tracking-tight sm:col-span-7">{f.value}</dd>
+                  {f.note && <dd className="label col-span-8 col-start-5 mt-1 text-muted sm:col-span-2 sm:col-start-auto sm:mt-0 sm:text-right">{f.note}</dd>}
+                </div>
+              ))}
+            </dl>
+            {m.portfolio && (
+              <a
+                href={company.portfolio}
+                className="group label mt-6 inline-flex items-center gap-3 self-start text-muted transition-colors hover:text-ink"
+              >
+                {t.portfolioLink}: portfoolio.augustroosi.ee
+                <Arrow className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
+              </a>
+            )}
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }
@@ -302,7 +317,7 @@ function Contact({ t }: { t: T }) {
     <footer ref={ref} id="kontakt" className="relative overflow-hidden bg-ink text-paper">
       <div aria-hidden className="gridlines pointer-events-none absolute inset-0 text-paper" />
       <div className="shell relative flex min-h-svh flex-col pt-28 pb-8 sm:pt-36">
-        <SectionHead index="C" label={t.contactLabel} />
+        <SectionHead index="D" label={t.contactLabel} />
 
         <motion.h2 style={{ y }} className="display mt-16 text-[clamp(3.2rem,10vw,11rem)] sm:mt-24">
           {t.contactTitle[0]}
