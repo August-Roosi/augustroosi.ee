@@ -105,7 +105,7 @@ export const copy: Record<Lang, Copy> = {
         facts: [
           { label: 'Magister', value: 'Andmeteadus ja tehisintellekt, Tartu Ülikool', note: '2025–2027' },
           { label: 'Bakalaureus', value: 'Informaatika, Tartu Ülikool', note: '2022–2025' },
-          { label: 'Kogemus', value: 'Transpordiamet, SMIT, Cybernetica' },
+          { label: 'Kogemus', value: 'Veebipõhised lahendused nii väikeettevõtetele kui ka riigi kriitilisele taristule', note: '3 aastat' },
         ],
         portfolio: true,
       },
@@ -177,7 +177,7 @@ export const copy: Record<Lang, Copy> = {
         facts: [
           { label: 'MSc', value: 'Data Science and AI, University of Tartu', note: '2025–2027' },
           { label: 'BSc', value: 'Computer Science, University of Tartu', note: '2022–2025' },
-          { label: 'Experience', value: 'Transport Administration, SMIT, Cybernetica' },
+          { label: 'Experience', value: 'Web-based solutions for small businesses and critical state infrastructure alike', note: '3 years' },
         ],
         portfolio: true,
       },
