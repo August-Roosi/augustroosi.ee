@@ -2,6 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { company, copy, type Lang } from './content'
 import { Reveal } from './components/Reveal'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Database,
+  Globe,
+  MoveDown,
+  Smartphone,
+  Sparkles,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react'
+
+// Same order as copy.*.services
+const serviceIcons: LucideIcon[] = [Globe, Smartphone, Workflow, Sparkles, Database]
 
 const LANG_KEY = 'ar-lang'
 
@@ -21,7 +35,6 @@ const enter = (reduce: boolean | null, delay: number) => ({
   transition: { duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] as const },
 })
 
-const pad = (n: number) => String(n + 1).padStart(2, '0')
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang)
@@ -150,9 +163,7 @@ function Hero({ t }: { t: T }) {
           className="label flex flex-col items-center gap-2 text-faint transition-colors hover:text-ink"
         >
           {t.scroll}
-          <svg aria-hidden width="10" height="28" viewBox="0 0 10 28" fill="none">
-            <path d="M5 0v26M1 22l4 4.5L9 22" stroke="currentColor" strokeWidth="1.2" />
-          </svg>
+          <MoveDown aria-hidden size={22} strokeWidth={1.25} />
         </motion.a>
       </motion.div>
     </section>
@@ -178,8 +189,10 @@ function Services({ t }: { t: T }) {
       <ul className="mt-6 sm:mt-10">
         {t.services.map((s, i) => (
           <Reveal as="li" key={s.title} delay={i * 0.04}>
-            <div className="group grid grid-cols-12 items-baseline gap-x-4 border-b border-ink/12 py-6 sm:py-9">
-              <span className="label col-span-2 text-faint sm:col-span-1">{pad(i)}</span>
+            <div className="group grid grid-cols-12 items-center gap-x-4 border-b border-ink/12 py-6 sm:py-9">
+              <span className="col-span-2 flex sm:col-span-1">
+                <ServiceIcon i={i} />
+              </span>
               <h3 className="col-span-10 text-[clamp(1.9rem,5.2vw,5rem)] font-medium leading-[0.95] tracking-[-0.045em] transition-transform duration-700 ease-out-expo group-hover:translate-x-3 sm:col-span-6">
                 {s.title}
               </h3>
@@ -241,7 +254,7 @@ function WorkRow({ w, t }: { w: T['work'][number]; t: T }) {
           <dd className="flex items-center gap-2">
             <span className={`block size-1.5 shrink-0 rounded-full ${active ? 'animate-pulse bg-signal' : 'bg-ink'}`} />
             {w.statusText ?? (active ? t.statusActive : t.statusDone)}
-            {w.url && <span className="ml-auto text-ink lg:ml-3">{t.visit} ↗</span>}
+            {w.url && <span className="ml-auto text-ink lg:ml-3">{t.visit} <ArrowUpRight aria-hidden size={12} strokeWidth={1.75} className="inline align-[-1px]" /></span>}
           </dd>
         </dl>
       </div>
@@ -335,9 +348,16 @@ function Contact({ t }: { t: T }) {
 }
 
 function Arrow({ className = '' }: { className?: string }) {
+  return <ArrowRight aria-hidden size={16} strokeWidth={1.5} className={className} />
+}
+
+function ServiceIcon({ i }: { i: number }) {
+  const Icon = serviceIcons[i]
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className={className}>
-      <path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
+    <Icon
+      aria-hidden
+      strokeWidth={1.25}
+      className="size-[clamp(1.75rem,3.4vw,3.25rem)] text-ink transition-colors duration-500 group-hover:text-signal"
+    />
   )
 }
