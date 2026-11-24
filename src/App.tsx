@@ -226,39 +226,77 @@ function WorkRow({ w, t }: { w: T['work'][number]; t: T }) {
   const x = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['6%', '-4%'])
   const active = w.status === 'active'
 
+  // Background clip: sources are attached only once the row is near the viewport.
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!w.video || !el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '100% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [w.video])
+  useEffect(() => {
+    if (near) videoRef.current?.load()
+  }, [near])
+  // Touch screens cannot hover: play while the row is on screen instead.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!near || !v || reduce || window.matchMedia('(hover: hover)').matches) return
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+      { threshold: 0.5 },
+    )
+    io.observe(v)
+    return () => io.disconnect()
+  }, [near, reduce])
+  const play = () => videoRef.current?.play().catch(() => {})
+  const pause = () => videoRef.current?.pause()
+  const hideOnHover = w.video ? 'transition-opacity duration-500 group-hover:opacity-0' : ''
+
   const body = (
     <div
       ref={ref}
+      onMouseEnter={w.video ? play : undefined}
+      onMouseLeave={w.video ? pause : undefined}
       className={`group relative isolate grid grid-cols-12 items-end gap-x-4 overflow-hidden border-b border-ink/12 py-10 sm:py-14 ${w.video ? 'min-h-[clamp(30rem,70vh,46rem)] px-5 sm:px-8' : ''}`}
     >
       {w.video && (
         <>
           <video
+            ref={videoRef}
             className="absolute inset-0 -z-20 size-full object-cover object-top"
-            autoPlay={!reduce}
             muted
             loop
             playsInline
-            preload="metadata"
-            poster={`${w.video}-poster.jpg`}
+            preload={near ? 'auto' : 'none'}
+            poster={near ? `${w.video}-poster.webp` : undefined}
             aria-hidden
           >
-            <source src={`${w.video}.webm`} type="video/webm" />
-            <source src={`${w.video}.mp4`} type="video/mp4" />
+            {near && <source src={`${w.video}.webm`} type="video/webm" />}
+            {near && <source src={`${w.video}.mp4`} type="video/mp4" />}
           </video>
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/75 to-paper/45 transition-opacity duration-700 group-hover:opacity-60"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/75 to-paper/45 transition-opacity duration-700 group-hover:opacity-0"
           />
         </>
       )}
       <motion.h3
         style={{ x }}
-        className="display col-span-12 text-[clamp(4rem,15vw,15rem)] transition-colors duration-500 group-hover:text-signal lg:col-span-8"
+        className={`display col-span-12 text-[clamp(4rem,15vw,15rem)] lg:col-span-8 ${w.video ? hideOnHover : 'transition-colors duration-500 group-hover:text-signal'}`}
       >
         {w.name}
       </motion.h3>
-      <div className="col-span-12 mt-6 lg:col-span-4 lg:mt-0 lg:pb-[1.4vw]">
+      <div className={`col-span-12 mt-6 lg:col-span-4 lg:mt-0 lg:pb-[1.4vw] ${hideOnHover}`}>
         {w.features && (
           <ul className="mb-6 border-t border-ink/12">
             {w.features.map((f) => (
