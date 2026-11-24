@@ -15,7 +15,7 @@ export const company = {
 export type Lang = 'et' | 'en'
 
 type Item = { title: string }
-type Fact = { label: string; value: string; note?: string }
+type Fact = { label: string; value: string; note?: string; logo?: 'ut' | 'eka' }
 type Person = { name: string; role: string; facts: Fact[]; portfolio?: boolean }
 type Project = {
   name: string
@@ -26,6 +26,8 @@ type Project = {
   statusText?: string
   features?: string[]
   url?: string
+  /** Base path of a looping background clip in public/, without extension (.mp4/.webm/-poster.jpg). */
+  video?: string
 }
 
 type Copy = {
@@ -78,6 +80,7 @@ export const copy: Record<Lang, Copy> = {
         year: '2026',
         status: 'done',
         url: 'https://õtekse.ee',
+        video: '/work/otekse',
       },
       {
         name: 'Shaté',
@@ -103,9 +106,9 @@ export const copy: Record<Lang, Copy> = {
         name: 'August Roosi',
         role: 'Asutaja, tarkvaraarendaja',
         facts: [
-          { label: 'Magister', value: 'Andmeteadus ja tehisintellekt, Tartu Ülikool', note: '2025–2027' },
-          { label: 'Bakalaureus', value: 'Informaatika, Tartu Ülikool', note: '2022–2025' },
-          { label: 'Kogemus', value: 'Veebipõhised lahendused nii väikeettevõtetele kui ka riigi kriitilisele taristule', note: '3 aastat' },
+          { label: 'Magister', value: 'Andmeteadus ja tehisintellekt, Tartu Ülikool', note: '2025–2027', logo: 'ut' },
+          { label: 'Bakalaureus', value: 'Informaatika, Tartu Ülikool', note: '2022–2025', logo: 'ut' },
+          { label: 'Kogemus', value: 'Arendajana: veebipõhised lahendused nii väikeettevõtetele kui ka riigi kriitilisele taristule', note: '3 aastat' },
         ],
         portfolio: true,
       },
@@ -113,7 +116,7 @@ export const copy: Record<Lang, Copy> = {
         name: 'Arabella Roosi',
         role: 'Kasutajakogemuse disainer ja kujundaja',
         facts: [
-          { label: 'Õpingud', value: 'Sisearhitektuur, Eesti Kunstiakadeemia', note: 'EKA' },
+          { label: 'Õpingud', value: 'Sisearhitektuur, Eesti Kunstiakadeemia', logo: 'eka' },
         ],
       },
     ],
@@ -150,6 +153,7 @@ export const copy: Record<Lang, Copy> = {
         year: '2026',
         status: 'done',
         url: 'https://õtekse.ee',
+        video: '/work/otekse',
       },
       {
         name: 'Shaté',
@@ -175,9 +179,9 @@ export const copy: Record<Lang, Copy> = {
         name: 'August Roosi',
         role: 'Founder, software developer',
         facts: [
-          { label: 'MSc', value: 'Data Science and AI, University of Tartu', note: '2025–2027' },
-          { label: 'BSc', value: 'Computer Science, University of Tartu', note: '2022–2025' },
-          { label: 'Experience', value: 'Web-based solutions for small businesses and critical state infrastructure alike', note: '3 years' },
+          { label: 'MSc', value: 'Data Science and AI, University of Tartu', note: '2025–2027', logo: 'ut' },
+          { label: 'BSc', value: 'Computer Science, University of Tartu', note: '2022–2025', logo: 'ut' },
+          { label: 'Experience', value: 'As a developer: web-based solutions for small businesses and critical state infrastructure alike', note: '3 years' },
         ],
         portfolio: true,
       },
@@ -185,7 +189,7 @@ export const copy: Record<Lang, Copy> = {
         name: 'Arabella Roosi',
         role: 'UX designer and graphic designer',
         facts: [
-          { label: 'Studies', value: 'Interior architecture, Estonian Academy of Arts', note: 'EKA' },
+          { label: 'Studies', value: 'Interior architecture, Estonian Academy of Arts', logo: 'eka' },
         ],
       },
     ],

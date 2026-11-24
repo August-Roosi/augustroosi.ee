@@ -227,7 +227,31 @@ function WorkRow({ w, t }: { w: T['work'][number]; t: T }) {
   const active = w.status === 'active'
 
   const body = (
-    <div ref={ref} className="group relative grid grid-cols-12 items-end gap-x-4 overflow-hidden border-b border-ink/12 py-10 sm:py-14">
+    <div
+      ref={ref}
+      className={`group relative isolate grid grid-cols-12 items-end gap-x-4 overflow-hidden border-b border-ink/12 py-10 sm:py-14 ${w.video ? 'min-h-[clamp(30rem,70vh,46rem)] px-5 sm:px-8' : ''}`}
+    >
+      {w.video && (
+        <>
+          <video
+            className="absolute inset-0 -z-20 size-full object-cover object-top"
+            autoPlay={!reduce}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={`${w.video}-poster.jpg`}
+            aria-hidden
+          >
+            <source src={`${w.video}.webm`} type="video/webm" />
+            <source src={`${w.video}.mp4`} type="video/mp4" />
+          </video>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/75 to-paper/45 transition-opacity duration-700 group-hover:opacity-60"
+          />
+        </>
+      )}
       <motion.h3
         style={{ x }}
         className="display col-span-12 text-[clamp(4rem,15vw,15rem)] transition-colors duration-500 group-hover:text-signal lg:col-span-8"
@@ -285,7 +309,16 @@ function Team({ t }: { t: T }) {
               {m.facts.map((f) => (
                 <div key={f.label} className="grid grid-cols-12 items-baseline gap-x-4 border-b border-ink/12 py-4">
                   <dt className="label col-span-4 text-faint sm:col-span-3">{f.label}</dt>
-                  <dd className="col-span-8 text-[17px] leading-snug tracking-tight sm:col-span-7">{f.value}</dd>
+                  <dd className="col-span-8 flex items-center gap-3 text-[17px] leading-snug tracking-tight sm:col-span-7">
+                    {f.logo && (
+                      <img
+                        src={`/logos/${f.logo}.svg`}
+                        alt={f.logo === 'ut' ? 'Tartu Ülikool' : 'EKA'}
+                        className="h-6 w-auto shrink-0"
+                      />
+                    )}
+                    {f.value}
+                  </dd>
                   {f.note && <dd className="label col-span-8 col-start-5 mt-1 text-muted sm:col-span-2 sm:col-start-auto sm:mt-0 sm:text-right">{f.note}</dd>}
                 </div>
               ))}
