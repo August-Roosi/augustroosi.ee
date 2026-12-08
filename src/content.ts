@@ -3,7 +3,9 @@ export const company = {
   name: 'AugustRoosi OÜ',
   regCode: '17648432',
   email: 'august@augustroosi.ee',
-  portfolio: 'https://portfoolio.augustroosi.ee',
+  portfolio: import.meta.env.MODE === 'prelive'
+    ? 'https://pisuhand.tail92e670.ts.net:10000'
+    : 'https://portfoolio.augustroosi.ee',
 }
 
 export type Lang = 'et' | 'en'

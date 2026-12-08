@@ -1,24 +1,43 @@
-name: Deploy to GitHub Pages
+name: Check build and publish reviewed revision
 
 on:
   push:
-    branches: [main]
+    branches: [main, prelive]
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full commit SHA reviewed on prelive
+        required: true
+        type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && 'production' || github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
+      - name: Require an immutable reviewed revision for production
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: '[[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: peaceiris/actions-gh-pages@v4
+      - name: Publish reviewed revision to production
+        if: github.event_name == 'workflow_dispatch'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
