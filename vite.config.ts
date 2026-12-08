@@ -7,5 +7,6 @@ export default defineConfig({
   server: {
     // Dev server is shared over the tailnet (tailscale serve --tcp 5173).
     allowedHosts: ['.ts.net', 'roosi-kodu-lauaarvuti'],
+    watch: { ignored: ['**/.claude/**', '**/.agents/**', '**/.codex/**'] },
   },
 })
