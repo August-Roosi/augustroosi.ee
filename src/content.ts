@@ -97,7 +97,7 @@ export const copy: Record<Lang, Copy> = {
       {
         name: 'Arabella Roosi',
         role: 'Kasutajakogemuse disainer ja kujundaja',
-        education: 'Sisearhitektuuri õpingud · Eesti Kunstiakadeemia\nErnst Kesa stipendiaat',
+        education: 'Sisearhitektuuri õpingud · Eesti Kunstiakadeemia',
         portfolio: 'https://fashionfestival.ee/et/disainerid/disainer/arabella-roosi',
         portfolioLabel: 'Disainer Fashion Festivalil',
         posters: [
@@ -161,7 +161,7 @@ export const copy: Record<Lang, Copy> = {
       {
         name: 'Arabella Roosi',
         role: 'UX and graphic designer',
-        education: 'Interior architecture studies · Estonian Academy of Arts\nErnst Kesa scholarship recipient',
+        education: 'Interior architecture studies · Estonian Academy of Arts',
         portfolio: 'https://fashionfestival.ee/et/disainerid/disainer/arabella-roosi',
         portfolioLabel: 'Designer at Fashion Festival',
         posters: [
