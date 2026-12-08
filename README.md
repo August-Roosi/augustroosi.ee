@@ -13,7 +13,7 @@ Prelive is private to Tailscale and hosted on the always-on pisuhand VPS:
 - Company: https://pisuhand.tail92e670.ts.net:8443
 - Portfolio: https://pisuhand.tail92e670.ts.net:10000
 
-Commit changes on `prelive`, then run `npm run deploy:prelive` from each site's repository. This builds the site, uploads a separate release over the existing `pisuhand` SSH alias, and atomically switches the preview. It requires bash, rsync and SSH access to pisuhand. Tailscale Serve supplies HTTPS and persists across VPS restarts. No public listener or Funnel is used.
+Commit changes on `prelive`, then run `npm run deploy:prelive` from each site's repository. This builds a clean archive of the commit with locked dependencies, uploads a separate release over the existing `pisuhand` SSH alias, and atomically switches the preview. It requires bash, rsync and SSH access to pisuhand. Tailscale Serve supplies HTTPS and persists across VPS restarts. No public listener or Funnel is used.
 
 Run `python3 ops/check-prelive.py` from a Tailscale device to verify both previews, their cross-site links and public-port isolation. `/deployment.json` on each preview records its full Git revision. Previous releases remain in `/srv/augustroosi-prelive/<company|portfolio>/releases` for rollback.
 

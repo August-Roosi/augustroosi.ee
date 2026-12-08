@@ -2,6 +2,7 @@
 import json
 import re
 import socket
+import urllib.error
 import urllib.request
 
 host = 'pisuhand.tail92e670.ts.net'
@@ -22,6 +23,12 @@ for port, title, other_port in [
         deployment = json.load(response)
     assert deployment['environment'] == 'prelive'
     assert re.fullmatch(r'[0-9a-f]{40}', deployment['revision'])
+    try:
+        urllib.request.urlopen(origin + '/prelive-untracked-input-check.txt', timeout=15)
+    except urllib.error.HTTPError as error:
+        assert error.code == 404
+    else:
+        raise AssertionError('An untracked build input leaked into prelive')
     try:
         connection = socket.create_connection(('77.42.47.103', port), timeout=3)
     except (TimeoutError, OSError):

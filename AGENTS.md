@@ -1,7 +1,7 @@
 # Deployment
 
 - Default to `prelive` for changes. Preview first, then publish only when the user explicitly requests production deployment after review.
-- `npm run deploy:prelive` builds and uploads the committed revision to the private Tailscale preview on pisuhand. It requires the existing SSH alias and rsync. Commit tracked changes first.
+- `npm run deploy:prelive` builds a clean commit archive and uploads that revision to the private Tailscale preview on pisuhand. It requires the existing SSH alias and rsync. Commit tracked changes first.
 - Company prelive: https://pisuhand.tail92e670.ts.net:8443
 - Portfolio prelive: https://pisuhand.tail92e670.ts.net:10000
 - `python3 ops/check-prelive.py` checks both private sites and confirms their ports are inaccessible through the public IP.
