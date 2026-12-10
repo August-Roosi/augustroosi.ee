@@ -24,3 +24,5 @@ gh workflow run deploy.yml --repo August-Roosi/augustroosi.ee --ref main -f revi
 ```
 
 This publishes a production build of the reviewed source through the existing GitHub Pages setup. Production uses public cross-site links; prelive links stay within Tailscale.
+
+Analytics setup, private dashboards, tracked events and verification are documented in [ops/analytics/README.md](ops/analytics/README.md). Production and prelive have separate profiles; analytics changes follow the same prelive-first publishing flow.

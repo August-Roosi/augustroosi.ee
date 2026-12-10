@@ -74,7 +74,7 @@ export default function App() {
                 <h3>{person.name.split(' ').map((name) => <span key={name}>{name}</span>)}</h3>
                 {person.description && <p className="person-description">{person.description}</p>}
                 <p className="person-education">{person.education}</p>
-                {person.portfolio && <a className="text-link person-link" href={person.portfolio} target="_blank" rel="noopener noreferrer">{person.portfolioLabel ?? t.portfolio}</a>}
+                {person.portfolio && <a className="text-link person-link" data-umami-event="open-portfolio" data-umami-event-person={person.name} href={person.portfolio} target="_blank" rel="noopener noreferrer">{person.portfolioLabel ?? t.portfolio}</a>}
                 {person.posters && (
                   <div className="person-posters">
                     {person.posters.map((poster) => (
@@ -119,7 +119,7 @@ function Header({ lang, setLang, t }: { lang: Lang; setLang: (lang: Lang) => voi
 function ProjectCard({ project, t, onOpen }: { project: Project; t: Copy; onOpen: () => void }) {
   return (
     <article className={`project project-${project.id}`}>
-      <button className="project-visual" type="button" onClick={onOpen} aria-label={`${t.viewProject}: ${project.name}`} aria-haspopup="dialog">
+      <button className="project-visual" type="button" onClick={onOpen} data-umami-event="open-project" data-umami-event-project={project.name} aria-label={`${t.viewProject}: ${project.name}`} aria-haspopup="dialog">
         {project.id === 'otekse' ? (
           <>
             <img className="otekse-cover" src="/work/otekse-poster.webp" alt="Õtekse" width="1600" height="1000" fetchPriority="high" />
@@ -138,8 +138,8 @@ function ProjectCard({ project, t, onOpen }: { project: Project; t: Copy; onOpen
         <span className="project-open">{t.projectAction}<span className="plus" aria-hidden="true">+</span></span>
       </button>
       <div className="project-caption">
-        <h3><button type="button" onClick={onOpen} aria-haspopup="dialog">{project.name}</button></h3>
-        <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">{t.visitSite}</a>
+        <h3><button type="button" onClick={onOpen} data-umami-event="open-project" data-umami-event-project={project.name} aria-haspopup="dialog">{project.name}</button></h3>
+        <a className="text-link" data-umami-event="visit-project-site" data-umami-event-project={project.name} href={project.url} target="_blank" rel="noopener noreferrer">{t.visitSite}</a>
       </div>
     </article>
   )
@@ -173,7 +173,7 @@ function ProjectGallery({ project, t, onClose }: { project: Project; t: Copy; on
         </div>
         <div className="gallery-intro">
           <p>{project.description}</p>
-          <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">{t.visitSite}</a>
+          <a className="text-link" data-umami-event="visit-project-site" data-umami-event-project={project.name} href={project.url} target="_blank" rel="noopener noreferrer">{t.visitSite}</a>
         </div>
         {project.id === 'vihku' && <p className="gallery-note">{t.galleryNote}</p>}
         <div className="gallery-images">
@@ -197,7 +197,7 @@ function Footer({ t }: { t: Copy }) {
       <div className="section-label"><h2>{t.nav.contact}</h2></div>
       <div className="footer-contact">
         <p>{t.contactTitle}</p>
-        <a className="text-link" href={`mailto:${company.email}`}>{company.email}</a>
+        <a className="text-link" data-umami-event="contact-email" href={`mailto:${company.email}`}>{company.email}</a>
       </div>
       <div className="footer-meta">
         <span>© {company.name}</span>

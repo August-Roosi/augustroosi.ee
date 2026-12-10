@@ -1,0 +1,57 @@
+name: augustroosi-analytics
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    init: true
+    restart: unless-stopped
+    mem_limit: 768m
+    ports:
+      - 127.0.0.1:3100:3000
+    environment:
+      DATABASE_URL: postgresql://umami:${DB_PASSWORD}@db:5432/umami
+      APP_SECRET: ${APP_SECRET}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY}
+      DISABLE_TELEMETRY: '1'
+      PRIVATE_MODE: '1'
+      SALT_ROTATION: day
+      TRUSTED_PROXIES: 10.0.1.0/24,fdd6:168c:2182::/64
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database, coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.august-metrics.rule=Host(`pisuhand.ee`) && (Path(`/site-metrics/script.js`) || Path(`/site-metrics/api/send`))
+      - traefik.http.routers.august-metrics.priority=2000
+      - traefik.http.routers.august-metrics.entrypoints=https
+      - traefik.http.routers.august-metrics.tls=true
+      - traefik.http.routers.august-metrics.tls.certresolver=letsencrypt
+      - traefik.http.routers.august-metrics.middlewares=august-metrics-prefix,august-metrics-limit
+      - traefik.http.middlewares.august-metrics-prefix.stripprefix.prefixes=/site-metrics
+      - traefik.http.middlewares.august-metrics-limit.ratelimit.average=100
+      - traefik.http.middlewares.august-metrics-limit.ratelimit.burst=200
+      - traefik.http.services.august-metrics.loadbalancer.server.port=3000
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - analytics-data:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U umami -d umami']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  analytics-data:
+networks:
+  database:
+    internal: true
+  coolify:
+    external: true

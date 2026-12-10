@@ -6,3 +6,9 @@ dist
 .vscode/*
 !.vscode/extensions.json
 .claude/
+.env
+.env.*
+!.env.example
+ops/analytics/admin-login.json
+ops/analytics/backups/
+__pycache__/
